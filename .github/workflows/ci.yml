@@ -1,0 +1,61 @@
+# CI : à chaque envoi de code (push) ou pull request, un robot GitHub vérifie tout.
+# Si une étape est rouge, on ne livre pas.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres: # une vraie base PostgreSQL + pgvector, juste pour les tests
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_PASSWORD: dev
+          POSTGRES_DB: safqa_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql://postgres:dev@localhost:5432/safqa_test
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Installer Tesseract (OCR arabe + français)
+        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-ara tesseract-ocr-fra
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+
+      - name: Installer les dépendances
+        run: uv sync --frozen
+
+      - name: Style et erreurs (ruff)
+        run: |
+          uv run ruff check src tests scripts
+          uv run ruff format --check src tests scripts
+
+      - name: Tests (unitaires + intégration + seuils d'évaluation)
+        run: uv run pytest -q
+
+      - name: Rapport d'évaluation
+        run: DATABASE_URL=$TEST_DATABASE_URL uv run safqa evaluer
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evaluation
+          path: eval/resultats.md
+
+  docker:
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construire l'image Docker
+        run: docker build -t safqa:ci .
+      - name: L'image démarre-t-elle ?
+        run: docker run --rm safqa:ci python -c "import safqa.api; print('ok')"

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safqa · صفقة — Assistant appels d'offres</title>
+<style>
+  :root { --encre:#14213d; --doux:#5c6784; --fond:#f6f5f1; --carte:#fff; --accent:#0f766e;
+          --accent-clair:#e6f4f2; --alerte:#b45309; --bord:#e3e1da; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans Arabic", sans-serif;
+         background:var(--fond); color:var(--encre); line-height:1.5; }
+  header { padding:28px 20px 8px; max-width:1100px; margin:auto; }
+  header h1 { margin:0; font-size:28px; letter-spacing:-.5px; }
+  header h1 span { color:var(--accent); font-weight:600; margin-inline-start:8px; }
+  header p { margin:4px 0 0; color:var(--doux); }
+  .bandeau { font-size:13px; background:#fff7e6; border:1px solid #f3d9a4; color:#7a4b00;
+             padding:6px 10px; border-radius:8px; display:inline-block; margin-top:10px; }
+  main { max-width:1100px; margin:auto; padding:12px 20px 40px; display:grid;
+         grid-template-columns: 1fr 1fr; gap:16px; }
+  section { background:var(--carte); border:1px solid var(--bord); border-radius:14px; padding:18px; }
+  section.large { grid-column: 1 / -1; }
+  h2 { font-size:17px; margin:0 0 4px; } .aide { color:var(--doux); font-size:14px; margin:0 0 12px; }
+  input[type=text], textarea { width:100%; padding:10px 12px; border:1px solid var(--bord);
+         border-radius:10px; font:inherit; background:#fcfcfa; }
+  button { background:var(--accent); color:#fff; border:0; border-radius:10px; padding:10px 16px;
+           font:inherit; font-weight:600; cursor:pointer; margin-top:8px; }
+  button:disabled { opacity:.5; cursor:wait; }
+  .ligne { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:start; padding:8px 6px; border-bottom:1px solid var(--bord); vertical-align:top; }
+  th { color:var(--doux); font-weight:600; font-size:13px; }
+  .pastille { display:inline-block; font-size:12px; padding:2px 8px; border-radius:99px;
+              background:var(--accent-clair); color:var(--accent); }
+  .pastille.ocr { background:#eef2ff; color:#3730a3; } .pastille.err { background:#fee2e2; color:#991b1b; }
+  .alerte { color:var(--alerte); font-size:13px; }
+  .reponse { white-space:pre-wrap; background:#fafaf7; border:1px solid var(--bord);
+             border-radius:10px; padding:12px; margin-top:12px; }
+  .source { font-size:13px; color:var(--doux); border-inline-start:3px solid var(--accent);
+            padding:4px 10px; margin:8px 0; white-space:pre-wrap; }
+  .checklist h2, .checklist h3 { margin:14px 0 6px; } .checklist ul { padding-inline-start:20px; }
+  details { margin-top:10px; font-size:13px; color:var(--doux); }
+  footer { text-align:center; color:var(--doux); font-size:13px; padding-bottom:30px; }
+  @media (max-width: 800px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Safqa <span dir="rtl" lang="ar">صفقة</span></h1>
+  <p>L'assistant qui aide les entreprises marocaines à répondre aux appels d'offres publics.</p>
+  <div class="bandeau">Démo : les dossiers fournis sont fictifs. Vérifiez toujours les dates et montants dans le dossier officiel.</div>
+</header>
+
+<main>
+  <section>
+    <h2>1. Envoyer un dossier</h2>
+    <p class="aide">Un PDF d'appel d'offres (avis, règlement, CPS), en français ou en arabe, même scanné.</p>
+    <input type="file" id="fichier" accept="application/pdf">
+    <div class="ligne"><button id="btn-envoyer">Analyser le dossier</button><span id="etat-envoi" class="aide"></span></div>
+    <details><summary>Clé API (si le serveur en demande une)</summary>
+      <input type="text" id="cle" placeholder="X-API-Key"></details>
+  </section>
+
+  <section>
+    <h2>2. Poser une question</h2>
+    <p class="aide">Ex. « Quelle est la caution pour le site web ? » ou « ما هو مبلغ الضمان المؤقت؟ »</p>
+    <input type="text" id="question" dir="auto" placeholder="Votre question…">
+    <button id="btn-question">Répondre avec les sources</button>
+    <div id="reponse"></div>
+  </section>
+
+  <section class="large">
+    <h2>3. Les dossiers et leur fiche</h2>
+    <p class="aide">Ce que Safqa a extrait de chaque dossier. Les alertes signalent une valeur à vérifier.</p>
+    <div id="dossiers">Chargement…</div>
+  </section>
+
+  <section class="large">
+    <h2>4. Préparer ma candidature (agent)</h2>
+    <p class="aide">Décrivez votre entreprise : l'agent cherche les appels d'offres qui correspondent et prépare la checklist.</p>
+    <input type="text" id="profil" value="Agence web à Casablanca : création de sites et d'applications">
+    <button id="btn-agent">Préparer la checklist</button>
+    <div id="checklist" class="checklist"></div>
+  </section>
+</main>
+<footer>Safqa · <a href="https://github.com/khalid193943/safqa">code source sur GitHub</a> · documentation de l'API sur <a href="/docs">/docs</a></footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const echap = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const dh = (v) => (v == null ? "—" : Number(v).toLocaleString("fr-FR") + " DH");
+const date = (iso) => (iso ? new Date(iso).toLocaleString("fr-FR", {dateStyle:"short", timeStyle:"short"}) : "—");
+
+function lireCle() { try { return localStorage.getItem("safqa-cle") || ""; } catch { return ""; } }
+function garderCle(v) { try { localStorage.setItem("safqa-cle", v); } catch {} }
+$("cle").value = lireCle();
+$("cle").addEventListener("change", (e) => garderCle(e.target.value));
+
+async function api(chemin, options = {}) {
+  const entetes = options.headers || {};
+  if ($("cle").value) entetes["X-API-Key"] = $("cle").value;
+  const rep = await fetch(chemin, { ...options, headers: entetes });
+  const corps = await rep.json().catch(() => ({}));
+  if (!rep.ok) throw new Error(corps.detail ? JSON.stringify(corps.detail) : rep.statusText);
+  return corps;
+}
+const json = (corps) => ({ method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(corps) });
+
+async function chargerDossiers() {
+  try {
+    const liste = await api("/dossiers");
+    if (!liste.length) { $("dossiers").textContent = "Aucun dossier pour l'instant."; return; }
+    $("dossiers").innerHTML = `<table><tr><th>Dossier</th><th>Objet</th><th>Date limite</th>
+      <th>Caution</th><th>Estimation</th><th>Pièces</th></tr>` + liste.map((d) => {
+      const f = d.fiche || {};
+      const pastilles = `<span class="pastille ${d.statut === "erreur" ? "err" : ""}">${echap(d.langue || d.statut)}</span>
+        ${d.pages_ocr ? `<span class="pastille ocr">OCR ${d.pages_ocr} p.</span>` : ""}`;
+      const alertes = (f.alertes || []).map((a) => `<div class="alerte">⚠ ${echap(a)}</div>`).join("");
+      return `<tr><td>${echap(d.nom_fichier)}<br>${pastilles}</td>
+        <td><div dir="auto">${echap(f.objet || "—")}</div><div class="aide" dir="auto">${echap(f.maitre_ouvrage || "")}</div>${alertes}</td>
+        <td>${date(f.date_limite)}</td><td>${dh(f.caution_provisoire_mad)}</td>
+        <td>${dh(f.estimation_mad)}</td><td>${(f.pieces_administratives || []).length}</td></tr>`;
+    }).join("") + "</table>";
+  } catch (e) { $("dossiers").textContent = "Erreur : " + e.message; }
+}
+
+$("btn-envoyer").onclick = async () => {
+  const f = $("fichier").files[0];
+  if (!f) { $("etat-envoi").textContent = "Choisissez un PDF."; return; }
+  const corps = new FormData(); corps.append("fichier", f);
+  $("btn-envoyer").disabled = true; $("etat-envoi").textContent = "Lecture, OCR et extraction…";
+  try {
+    const r = await api("/dossiers", { method: "POST", body: corps });
+    $("etat-envoi").textContent = r.statut === "deja_present" ? "Déjà analysé." :
+      `OK : ${r.nb_morceaux} morceaux, ${r.pages_ocr} page(s) scannée(s), ${r.duree_s} s.`;
+    chargerDossiers();
+  } catch (e) { $("etat-envoi").textContent = "Erreur : " + e.message; }
+  $("btn-envoyer").disabled = false;
+};
+
+$("btn-question").onclick = async () => {
+  const q = $("question").value.trim(); if (q.length < 3) return;
+  $("btn-question").disabled = true; $("reponse").innerHTML = '<p class="aide">Recherche…</p>';
+  try {
+    const r = await api("/question", json({ question: q }));
+    const modes = { llm: "Réponse générée et vérifiée", extractif: "Mode sans LLM : extraits les plus proches", refus: "Pas de réponse fiable" };
+    $("reponse").innerHTML = `<div class="aide">${modes[r.mode] || r.mode}</div>
+      <div class="reponse" dir="auto">${echap(r.reponse)}</div>` + r.sources.map((s) =>
+      `<div class="source" dir="auto"><b>[${s.numero}]</b> ${echap(s.fichier)}, page ${s.page} — ${echap(s.section)}\n${echap(s.extrait)}</div>`).join("");
+  } catch (e) { $("reponse").textContent = "Erreur : " + e.message; }
+  $("btn-question").disabled = false;
+};
+
+function markdown(md) {  // juste ce qu'il faut pour la checklist
+  return echap(md).split("\n").map((l) =>
+    l.startsWith("### ") ? `<h3>${l.slice(4)}</h3>` : l.startsWith("## ") ? `<h2>${l.slice(3)}</h2>` :
+    l.startsWith("- [ ] ") ? `<label style="display:block"><input type="checkbox"> ${l.slice(6)}</label>` :
+    l.startsWith("- ") ? `<div>• ${l.slice(2)}</div>` : l.startsWith("&gt; ") ? `<div class="alerte">⚠ ${l.slice(5)}</div>` :
+    /^_.+_$/.test(l) ? `<p><i>${l.slice(1, -1)}</i></p>` :
+    l ? `<p>${l}</p>` : "").join("").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+}
+
+$("btn-agent").onclick = async () => {
+  $("btn-agent").disabled = true; $("checklist").innerHTML = '<p class="aide">L\'agent travaille…</p>';
+  try {
+    const r = await api("/agent/checklist", json({ profil: $("profil").value }));
+    $("checklist").innerHTML = markdown(r.checklist) +
+      `<details><summary>Voir les ${r.etapes.length} étapes de l'agent (${echap(r.mode)})</summary>
+       <pre style="white-space:pre-wrap">${echap(JSON.stringify(r.etapes, null, 2))}</pre></details>`;
+  } catch (e) { $("checklist").textContent = "Erreur : " + e.message; }
+  $("btn-agent").disabled = false;
+};
+
+chargerDossiers();
+// Lien de démo : /#demo lance une question et l'agent automatiquement
+if (location.hash === "#demo") {
+  $("question").value = "Quand a lieu la visite des lieux pour la maintenance informatique ?";
+  $("btn-question").click(); $("btn-agent").click();
+}
+</script>
+</body>
+</html>

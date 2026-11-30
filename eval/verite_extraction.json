@@ -1,0 +1,77 @@
+{
+  "AO_01-2026_site-web_FR.pdf": {
+    "numero_ao": "01/2026/AFDN",
+    "date_limite": "2026-12-22T10:00",
+    "caution_provisoire_mad": 15000.0,
+    "estimation_mad": 480000.0,
+    "maitre_ouvrage_contient": "agence fictive de developpement numerique",
+    "objet_contient": "site web",
+    "pieces_contiennent": [
+      "honneur",
+      "cautionnement provisoire",
+      "fiscale",
+      "cnss",
+      "registre de commerce"
+    ]
+  },
+  "AO_02-2026_maintenance-informatique_SCAN.pdf": {
+    "numero_ao": "02/2026/OFEVE",
+    "date_limite": "2027-01-05T11:00",
+    "caution_provisoire_mad": 8000.0,
+    "estimation_mad": 250000.0,
+    "maitre_ouvrage_contient": "office fictif de l'eau",
+    "objet_contient": "maintenance",
+    "pieces_contiennent": [
+      "honneur",
+      "cautionnement provisoire",
+      "fiscale",
+      "cnss",
+      "registre de commerce"
+    ]
+  },
+  "AO_03-2026_amenagement_AR.pdf": {
+    "numero_ao": "03/2026/جمن",
+    "date_limite": "2027-01-12T10:00",
+    "caution_provisoire_mad": 50000.0,
+    "estimation_mad": 2400000.0,
+    "maitre_ouvrage_contient": "جماعة المدينة النموذجية",
+    "objet_contient": "تهيئة",
+    "pieces_contiennent": [
+      "بالشرف",
+      "ضمان المؤقت",
+      "الجبائية",
+      "ضمان الاجتماعي",
+      "السجل التجاري"
+    ]
+  },
+  "AO_04-2026_fournitures-informatiques_FR-AR.pdf": {
+    "numero_ao": "04/2026/EFF",
+    "date_limite": "2027-01-15T10:00",
+    "caution_provisoire_mad": 10000.0,
+    "estimation_mad": 600000.0,
+    "maitre_ouvrage_contient": "etablissement fictif de formation",
+    "objet_contient": "materiel informatique",
+    "pieces_contiennent": [
+      "honneur",
+      "cautionnement provisoire",
+      "fiscale",
+      "cnss",
+      "registre de commerce"
+    ]
+  },
+  "AO_05-2026_nettoyage_AR_SCAN.pdf": {
+    "numero_ao": "05/2026/مون",
+    "date_limite": "2027-01-20T11:00",
+    "caution_provisoire_mad": 12000.0,
+    "estimation_mad": 360000.0,
+    "maitre_ouvrage_contient": "المكتب الوهمي للنقل الحضري",
+    "objet_contient": "تنظيف",
+    "pieces_contiennent": [
+      "بالشرف",
+      "ضمان المؤقت",
+      "الجبائية",
+      "ضمان الاجتماعي",
+      "السجل التجاري"
+    ]
+  }
+}

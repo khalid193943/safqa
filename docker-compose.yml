@@ -1,0 +1,31 @@
+# Tout Safqa en local en une commande :   docker compose up --build
+# Puis ouvrir http://localhost:8080 et ingérer les exemples :
+#   docker compose exec api safqa ingerer data/exemples
+
+services:
+  db:
+    image: pgvector/pgvector:pg16 # PostgreSQL 16 avec l'extension pgvector
+    environment:
+      POSTGRES_PASSWORD: dev
+      POSTGRES_DB: safqa
+    ports: ["5432:5432"]
+    volumes: [donnees:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://postgres:dev@db:5432/safqa
+      FOURNISSEUR: ${FOURNISSEUR:-hors_ligne} # mettre « gemini » pour le vrai LLM
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      CLE_API: ${CLE_API:-}
+    ports: ["8080:8080"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  donnees: {}

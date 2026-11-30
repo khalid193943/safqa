@@ -1,0 +1,212 @@
+{
+  "extraction": {
+    "par_fichier": {
+      "regles": {
+        "AO_01-2026_site-web_FR.pdf": {
+          "numero_ao": true,
+          "date_limite": true,
+          "caution_provisoire_mad": true,
+          "estimation_mad": true,
+          "maitre_ouvrage": true,
+          "objet": true,
+          "pieces": true
+        },
+        "AO_02-2026_maintenance-informatique_SCAN.pdf": {
+          "numero_ao": true,
+          "date_limite": true,
+          "caution_provisoire_mad": true,
+          "estimation_mad": true,
+          "maitre_ouvrage": true,
+          "objet": true,
+          "pieces": true
+        },
+        "AO_03-2026_amenagement_AR.pdf": {
+          "numero_ao": true,
+          "date_limite": true,
+          "caution_provisoire_mad": true,
+          "estimation_mad": true,
+          "maitre_ouvrage": true,
+          "objet": true,
+          "pieces": true
+        },
+        "AO_04-2026_fournitures-informatiques_FR-AR.pdf": {
+          "numero_ao": true,
+          "date_limite": true,
+          "caution_provisoire_mad": true,
+          "estimation_mad": true,
+          "maitre_ouvrage": true,
+          "objet": true,
+          "pieces": true
+        },
+        "AO_05-2026_nettoyage_AR_SCAN.pdf": {
+          "numero_ao": true,
+          "date_limite": true,
+          "caution_provisoire_mad": false,
+          "estimation_mad": true,
+          "maitre_ouvrage": true,
+          "objet": true,
+          "pieces": true
+        }
+      }
+    },
+    "precision": {
+      "regles": 0.971
+    }
+  },
+  "recherche": {
+    "groupes": {
+      "fr": {
+        "questions": 10,
+        "rappel@5": 1.0,
+        "mrr": 0.725,
+        "bonnes_reponses": 0.6
+      },
+      "ar": {
+        "questions": 5,
+        "rappel@5": 1.0,
+        "mrr": 0.867,
+        "bonnes_reponses": 0.8
+      },
+      "fr→ar": {
+        "questions": 1,
+        "rappel@5": 0.0,
+        "mrr": 0.0,
+        "bonnes_reponses": 0.0
+      },
+      "hors_sujet": {
+        "questions": 2,
+        "rappel@5": null,
+        "mrr": null,
+        "bonnes_reponses": 1.0
+      }
+    },
+    "details": [
+      {
+        "question": "Quel est le montant de la caution provisoire pour le site web de l'AFDN ?",
+        "groupe": "fr",
+        "rang": 2,
+        "mode": "extractif",
+        "bonne_reponse": false
+      },
+      {
+        "question": "Quelle est la date d'ouverture des plis pour le site web institutionnel ?",
+        "groupe": "fr",
+        "rang": 2,
+        "mode": "extractif",
+        "bonne_reponse": false
+      },
+      {
+        "question": "Quel est le délai d'exécution du site web institutionnel ?",
+        "groupe": "fr",
+        "rang": 4,
+        "mode": "extractif",
+        "bonne_reponse": false
+      },
+      {
+        "question": "Comment sont notées l'offre technique et l'offre financière pour le site web ?",
+        "groupe": "fr",
+        "rang": 1,
+        "mode": "extractif",
+        "bonne_reponse": true
+      },
+      {
+        "question": "Quel est le prix total prévu pour la formation des administrateurs du site ?",
+        "groupe": "fr",
+        "rang": 1,
+        "mode": "extractif",
+        "bonne_reponse": true
+      },
+      {
+        "question": "Quelles pièces administratives faut-il fournir pour la maintenance du parc informatique ?",
+        "groupe": "fr",
+        "rang": 2,
+        "mode": "extractif",
+        "bonne_reponse": false
+      },
+      {
+        "question": "Quand a lieu la visite des lieux pour la maintenance informatique ?",
+        "groupe": "fr",
+        "rang": 1,
+        "mode": "extractif",
+        "bonne_reponse": true
+      },
+      {
+        "question": "Quel est le critère d'attribution du marché de maintenance du parc informatique ?",
+        "groupe": "fr",
+        "rang": 2,
+        "mode": "extractif",
+        "bonne_reponse": true
+      },
+      {
+        "question": "Combien d'ordinateurs portables faut-il fournir dans le lot 1 ?",
+        "groupe": "fr",
+        "rang": 1,
+        "mode": "extractif",
+        "bonne_reponse": true
+      },
+      {
+        "question": "Quel est le cautionnement provisoire pour la fourniture de matériel informatique ?",
+        "groupe": "fr",
+        "rang": 1,
+        "mode": "extractif",
+        "bonne_reponse": true
+      },
+      {
+        "question": "ما هو مبلغ الضمان المؤقت لأشغال تهيئة الساحة العمومية؟",
+        "groupe": "ar",
+        "rang": 1,
+        "mode": "extractif",
+        "bonne_reponse": true
+      },
+      {
+        "question": "ما هو أجل تنفيذ أشغال تهيئة الساحة العمومية؟",
+        "groupe": "ar",
+        "rang": 3,
+        "mode": "extractif",
+        "bonne_reponse": true
+      },
+      {
+        "question": "متى ستنظم زيارة الأماكن لأشغال التهيئة؟",
+        "groupe": "ar",
+        "rang": 1,
+        "mode": "extractif",
+        "bonne_reponse": true
+      },
+      {
+        "question": "ما هي كلفة تقدير خدمات تنظيف المقرات الإدارية؟",
+        "groupe": "ar",
+        "rang": 1,
+        "mode": "extractif",
+        "bonne_reponse": true
+      },
+      {
+        "question": "ما هي الوثائق المثبتة المطلوبة لخدمات تنظيف المقرات؟",
+        "groupe": "ar",
+        "rang": 1,
+        "mode": "extractif",
+        "bonne_reponse": false
+      },
+      {
+        "question": "Quelle est la caution provisoire pour les travaux d'aménagement de la place publique ?",
+        "groupe": "fr→ar",
+        "rang": null,
+        "mode": "extractif",
+        "bonne_reponse": false
+      },
+      {
+        "question": "Quel est le prix du ciment à Casablanca ?",
+        "groupe": "hors_sujet",
+        "rang": null,
+        "mode": "refus",
+        "bonne_reponse": true
+      },
+      {
+        "question": "Qui a gagné le marché de construction du stade de Tanger ?",
+        "groupe": "hors_sujet",
+        "rang": null,
+        "mode": "refus",
+        "bonne_reponse": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+[
+  {"question": "Quel est le montant de la caution provisoire pour le site web de l'AFDN ?", "groupe": "fr", "fichier": "AO_01-2026_site-web_FR.pdf", "passage": "cautionnement provisoire est fixé à : 15 000,00", "reponse_contient": ["15 000"]},
+  {"question": "Quelle est la date d'ouverture des plis pour le site web institutionnel ?", "groupe": "fr", "fichier": "AO_01-2026_site-web_FR.pdf", "passage": "22/12/2026", "reponse_contient": ["22/12/2026"]},
+  {"question": "Quel est le délai d'exécution du site web institutionnel ?", "groupe": "fr", "fichier": "AO_01-2026_site-web_FR.pdf", "passage": "quatre (4) mois", "reponse_contient": ["4"]},
+  {"question": "Comment sont notées l'offre technique et l'offre financière pour le site web ?", "groupe": "fr", "fichier": "AO_01-2026_site-web_FR.pdf", "passage": "60 points", "reponse_contient": ["60"]},
+  {"question": "Quel est le prix total prévu pour la formation des administrateurs du site ?", "groupe": "fr", "fichier": "AO_01-2026_site-web_FR.pdf", "passage": "Formation des administrateurs", "reponse_contient": ["60 000"]},
+  {"question": "Quelles pièces administratives faut-il fournir pour la maintenance du parc informatique ?", "groupe": "fr", "fichier": "AO_02-2026_maintenance-informatique_SCAN.pdf", "passage": "déclaration sur l'honneur", "reponse_contient": ["honneur"]},
+  {"question": "Quand a lieu la visite des lieux pour la maintenance informatique ?", "groupe": "fr", "fichier": "AO_02-2026_maintenance-informatique_SCAN.pdf", "passage": "18/12/2026", "reponse_contient": ["18/12/2026"]},
+  {"question": "Quel est le critère d'attribution du marché de maintenance du parc informatique ?", "groupe": "fr", "fichier": "AO_02-2026_maintenance-informatique_SCAN.pdf", "passage": "moins-disante", "reponse_contient": ["moins-disant"]},
+  {"question": "Combien d'ordinateurs portables faut-il fournir dans le lot 1 ?", "groupe": "fr", "fichier": "AO_04-2026_fournitures-informatiques_FR-AR.pdf", "passage": "Ordinateurs portables", "reponse_contient": ["80"]},
+  {"question": "Quel est le cautionnement provisoire pour la fourniture de matériel informatique ?", "groupe": "fr", "fichier": "AO_04-2026_fournitures-informatiques_FR-AR.pdf", "passage": "10 000,00", "reponse_contient": ["10 000"]},
+  {"question": "ما هو مبلغ الضمان المؤقت لأشغال تهيئة الساحة العمومية؟", "groupe": "ar", "fichier": "AO_03-2026_amenagement_AR.pdf", "passage": "50.000,00", "reponse_contient": ["50.000"]},
+  {"question": "ما هو أجل تنفيذ أشغال تهيئة الساحة العمومية؟", "groupe": "ar", "fichier": "AO_03-2026_amenagement_AR.pdf", "passage": "أجل التنفيذ في ستة", "reponse_contient": ["6"]},
+  {"question": "متى ستنظم زيارة الأماكن لأشغال التهيئة؟", "groupe": "ar", "fichier": "AO_03-2026_amenagement_AR.pdf", "passage": "28/12/2026", "reponse_contient": ["28/12/2026"]},
+  {"question": "ما هي كلفة تقدير خدمات تنظيف المقرات الإدارية؟", "groupe": "ar", "fichier": "AO_05-2026_nettoyage_AR_SCAN.pdf", "passage": "360.000,00", "reponse_contient": ["360.000"]},
+  {"question": "ما هي الوثائق المثبتة المطلوبة لخدمات تنظيف المقرات؟", "groupe": "ar", "fichier": "AO_05-2026_nettoyage_AR_SCAN.pdf", "passage": "بالشرف", "reponse_contient": ["بالشرف"]},
+  {"question": "Quelle est la caution provisoire pour les travaux d'aménagement de la place publique ?", "groupe": "fr→ar", "fichier": "AO_03-2026_amenagement_AR.pdf", "passage": "50.000,00", "reponse_contient": ["50"]},
+  {"question": "Quel est le prix du ciment à Casablanca ?", "groupe": "hors_sujet", "fichier": null, "passage": null, "reponse_contient": []},
+  {"question": "Qui a gagné le marché de construction du stade de Tanger ?", "groupe": "hors_sujet", "fichier": null, "passage": null, "reponse_contient": []}
+]
