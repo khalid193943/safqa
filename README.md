@@ -104,8 +104,9 @@ ruff, les tests, l'évaluation, puis construit l'image Docker.
 
 ## Déploiement
 
-Cloud Run + Cloud SQL + Secret Manager, ingestion de nuit par Cloud Scheduler :
-voir [deploy/CLOUD_RUN.md](deploy/CLOUD_RUN.md). Version Airflow de l'ingestion :
+Démo à petit prix : Cloud Run + base Neon gratuite, en une dizaine de commandes dans
+Cloud Shell. Production : Cloud Run + Cloud SQL + Secret Manager, ingestion de nuit par
+Cloud Scheduler. Tout est dans [deploy/CLOUD_RUN.md](deploy/CLOUD_RUN.md). Version Airflow de l'ingestion :
 [orchestration/airflow_dag.py](orchestration/airflow_dag.py).
 
 ## Structure

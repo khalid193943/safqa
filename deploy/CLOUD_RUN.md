@@ -14,6 +14,42 @@ Cloud Scheduler (02:00) ─▶ Cloud Run Job « safqa-ingestion » (lit le bucke
 > Avant tout : crée une **alerte de budget** (Facturation → Budgets et alertes).
 > Les nouveaux comptes GCP ont des crédits d'essai : vérifie le montant actuel.
 
+## Option A (recommandée pour une démo) : Cloud Run + base Neon gratuite
+
+Cloud SQL se paie même quand personne ne l'utilise. Pour une démo, la base PostgreSQL de
+**Neon** (plan gratuit, pgvector inclus) suffit. Tout se fait dans **Cloud Shell** (le
+terminal dans le navigateur de la console Google Cloud).
+
+1. Sur neon.com : nouveau projet `safqa`, région Europe. Copie l'adresse de connexion
+   **directe** (option « Connection pooling » désactivée) : `postgresql://…neon.tech/neondb?sslmode=require`.
+2. Dans Cloud Shell :
+
+```bash
+git clone https://github.com/khalid193943/safqa && cd safqa
+export REGION=europe-west1
+gcloud services enable run.googleapis.com cloudbuild.googleapis.com \
+  artifactregistry.googleapis.com secretmanager.googleapis.com
+echo -n "COLLE-ICI-L-ADRESSE-NEON" | gcloud secrets create safqa-database-url --data-file=-
+CLE=$(openssl rand -hex 16); echo "Ta clé API : $CLE"   # garde-la !
+echo -n "$CLE" | gcloud secrets create safqa-cle-api --data-file=-
+NUMERO=$(gcloud projects describe $(gcloud config get-value project) --format='value(projectNumber)')
+gcloud projects add-iam-policy-binding $(gcloud config get-value project) \
+  --member="serviceAccount:$NUMERO-compute@developer.gserviceaccount.com" \
+  --role="roles/secretmanager.secretAccessor"
+gcloud run deploy safqa --source . --region $REGION \
+  --set-secrets DATABASE_URL=safqa-database-url:latest,CLE_API=safqa-cle-api:latest \
+  --set-env-vars FOURNISSEUR=hors_ligne \
+  --memory 2Gi --cpu 2 --timeout 300 --max-instances 2 --allow-unauthenticated
+URL=$(gcloud run services describe safqa --region $REGION --format='value(status.url)')
+for f in data/exemples/*.pdf; do curl -s -H "X-API-Key: $CLE" -F "fichier=@$f" "$URL/dossiers"; echo; done
+echo "Démo : $URL/#demo"
+```
+
+La lecture et les questions sont publiques ; l'envoi de dossiers et `/statistiques`
+exigent la clé. `--max-instances 2` plafonne le coût en cas de trafic imprévu.
+
+## Option B (production) : Cloud SQL
+
 ## 1. Préparer le projet (une seule fois)
 
 ```bash
@@ -61,7 +97,8 @@ gcloud run deploy safqa --source . --region $REGION \
 
 `--source .` : Google construit l'image Docker à partir du `Dockerfile` et la range dans
 Artifact Registry. `--no-allow-unauthenticated` : l'API n'est pas ouverte à tout le monde.
-Pour une démo publique, retire cette option ; la clé `CLE_API` protège alors les routes.
+Pour une démo publique, remplace-la par `--allow-unauthenticated` : la clé `CLE_API`
+protège alors l'envoi de dossiers et `/statistiques`.
 
 ## 5. L'ingestion de chaque nuit
 

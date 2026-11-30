@@ -12,7 +12,9 @@ Routes :
     GET  /statistiques        monitoring : volume, latence, erreurs (24 dernières heures)
 
 Documentation interactive automatique : /docs
-Sécurité : si CLE_API est définie, chaque appel doit envoyer l'en-tête X-API-Key.
+Sécurité : si CLE_API est définie, les routes qui ÉCRIVENT ou qui exposent l'usage
+(POST /dossiers, GET /statistiques) exigent l'en-tête X-API-Key. La lecture et les
+questions restent ouvertes : c'est ce qu'il faut pour une démo publique.
 Isolation : l'en-tête X-Espace choisit l'espace du client (par défaut « public »).
 """
 
@@ -98,6 +100,7 @@ def espace(x_espace: Annotated[str, Header()] = "public") -> str:
     return x_espace
 
 
+# Routes protégées par la clé : l'envoi de fichiers (OCR = coûteux) et les statistiques
 PROTEGE = [Depends(verifier_cle)]
 # Raccourcis : « conn: Conn » = une connexion du pool ; « esp: Espace » = l'espace du client
 Conn = Annotated[Connection, Depends(connexion)]
@@ -198,7 +201,7 @@ def envoyer_dossier(
     return asdict(resultat)
 
 
-@app.get("/dossiers", dependencies=PROTEGE)
+@app.get("/dossiers")
 def lister_dossiers(conn: Conn, esp: Espace):
     lignes = conn.execute(
         "SELECT id, nom_fichier, statut, langue, nb_pages, pages_ocr, fiche, cree_le "
@@ -211,7 +214,7 @@ def lister_dossiers(conn: Conn, esp: Espace):
     return lignes
 
 
-@app.get("/dossiers/{dossier_id}", dependencies=PROTEGE)
+@app.get("/dossiers/{dossier_id}")
 def lire_dossier(dossier_id: int, conn: Conn, esp: Espace):
     ligne = conn.execute(
         "SELECT d.*, (SELECT count(*) FROM morceaux m WHERE m.dossier_id = d.id) AS nb_morceaux "
@@ -224,12 +227,12 @@ def lire_dossier(dossier_id: int, conn: Conn, esp: Espace):
     return ligne
 
 
-@app.post("/recherche", dependencies=PROTEGE)
+@app.post("/recherche")
 def route_recherche(e: RechercheEntree, conn: Conn, esp: Espace):
     return [r.en_dict() for r in rechercher(conn, ETAT["fournisseur"], e.question, esp, e.k)]
 
 
-@app.post("/question", dependencies=PROTEGE)
+@app.post("/question")
 def route_question(e: QuestionEntree, request: Request, conn: Conn, esp: Espace):
     rep = repondre(
         conn, ETAT["fournisseur"], e.question, esp, e.dossier_id, reglages().nb_resultats
@@ -238,7 +241,7 @@ def route_question(e: QuestionEntree, request: Request, conn: Conn, esp: Espace)
     return asdict(rep)
 
 
-@app.post("/agent/checklist", dependencies=PROTEGE)
+@app.post("/agent/checklist")
 def route_checklist(e: AgentEntree, request: Request, conn: Conn, esp: Espace):
     res = preparer_checklist(conn, ETAT["fournisseur"], e.profil, esp)
     request.state.details = {"mode": res.mode, "nb_etapes": len(res.etapes)}

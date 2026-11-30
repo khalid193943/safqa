@@ -23,7 +23,8 @@ class Reglages(BaseSettings):
     gemini_modele_embedding: str = "gemini-embedding-2"
     dimension_embedding: int = 768  # doit être la même partout (base + modèle)
 
-    # Sécurité : si une clé est définie, chaque appel doit envoyer l'en-tête X-API-Key
+    # Sécurité : si une clé est définie, l'envoi de dossiers et /statistiques exigent
+    # l'en-tête X-API-Key (la lecture et les questions restent ouvertes)
     cle_api: str | None = None
 
     # Ingestion

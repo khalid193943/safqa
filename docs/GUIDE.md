@@ -102,8 +102,9 @@ uv run safqa checklist "agence web : création de sites et d'applications"
 - `api.py` : FastAPI. Les routes sont listées en haut du fichier ; la doc automatique est sur `/docs`.
 - `Depends(...)` : FastAPI fournit à chaque route une connexion du **pool** (`Conn`) et
   l'espace du client (`Espace`, en-tête `X-Espace`).
-- Sécurité : si `CLE_API` est définie, l'en-tête `X-API-Key` est obligatoire
-  (`secrets.compare_digest` évite les attaques par mesure du temps de réponse).
+- Sécurité : si `CLE_API` est définie, l'envoi de dossiers (`POST /dossiers`) et
+  `/statistiques` exigent l'en-tête `X-API-Key` ; la lecture et les questions restent ouvertes,
+  pour une démo publique. `secrets.compare_digest` évite les attaques par mesure du temps de réponse.
 - Fichiers : seulement des PDF (vérifie l'extension ET les premiers octets `%PDF`), 25 Mo max.
 - `envoyer_dossier` est une fonction `def` (pas `async`) : FastAPI la lance dans un thread,
   donc l'OCR (lent) ne bloque pas les autres utilisateurs.

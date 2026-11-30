@@ -121,14 +121,21 @@ def test_api_isolation_des_espaces(client):
     assert client.get("/dossiers", headers={"X-Espace": "Mauvais Espace!"}).status_code == 400
 
 
-def test_api_cle_obligatoire_si_configuree(client, monkeypatch):
+def test_api_cle_protege_l_envoi_mais_pas_la_lecture(client, monkeypatch):
+    """Avec CLE_API : envoyer un dossier exige la clé ; lire et poser des questions, non."""
     from safqa.config import reglages
 
+    contenu = (EXEMPLES / "AO_01-2026_site-web_FR.pdf").read_bytes()
+    fichier = {"fichier": ("ao.pdf", contenu, "application/pdf")}
     monkeypatch.setenv("CLE_API", "secret-de-test")
     reglages.cache_clear()
     try:
-        assert client.get("/dossiers").status_code == 401
-        assert client.get("/dossiers", headers={"X-API-Key": "secret-de-test"}).status_code == 200
+        assert client.post("/dossiers", files=fichier).status_code == 401
+        assert client.get("/statistiques").status_code == 401
+        avec_cle = {"X-API-Key": "secret-de-test"}
+        assert client.post("/dossiers", files=fichier, headers=avec_cle).status_code == 201
+        assert client.get("/dossiers").status_code == 200
+        assert client.post("/question", json={"question": "Quelle caution ?"}).status_code == 200
     finally:
         monkeypatch.delenv("CLE_API")
         reglages.cache_clear()
