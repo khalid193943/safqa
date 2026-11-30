@@ -10,6 +10,7 @@ from pathlib import Path
 
 import psycopg
 import pytest
+from psycopg import sql
 
 RACINE = Path(__file__).resolve().parents[1]
 EXEMPLES = RACINE / "data" / "exemples"
@@ -26,11 +27,10 @@ def _base_disponible() -> bool:
         psycopg.connect(URL_TEST, connect_timeout=3).close()
         return True
     except psycopg.OperationalError:
-        try:  # la base safqa_test n'existe peut-être pas encore : on la crée
-            with psycopg.connect(
-                URL_TEST.rsplit("/", 1)[0] + "/postgres", autocommit=True, connect_timeout=3
-            ) as c:
-                c.execute("CREATE DATABASE safqa_test")
+        serveur, nom_base = URL_TEST.rsplit("/", 1)
+        try:  # la base de test n'existe peut-être pas encore : on la crée
+            with psycopg.connect(f"{serveur}/postgres", autocommit=True, connect_timeout=3) as c:
+                c.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(nom_base)))
             return True
         except psycopg.Error:
             return False
