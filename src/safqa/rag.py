@@ -13,6 +13,7 @@ Sans LLM (mode hors ligne), on renvoie les phrases les plus proches de la questi
 avec leurs sources : c'est un mode « extractif », honnête mais moins agréable à lire.
 """
 
+import logging
 import math
 import re
 from dataclasses import dataclass, field
@@ -24,6 +25,7 @@ from safqa.fournisseurs import Fournisseur
 from safqa.recherche import Resultat, rechercher
 from safqa.texte import mots_cles, nb_mots_communs
 
+log = logging.getLogger("safqa.rag")
 REFUS = "Je ne trouve pas la réponse dans les dossiers disponibles."
 
 PROMPT_RAG = """Tu aides une entreprise marocaine à répondre à des appels d'offres publics.
@@ -148,9 +150,13 @@ def repondre(
         f"[{i}] ({r.nom_fichier}, page {r.page}, {r.section})\n{r.texte}"
         for i, r in enumerate(resultats, start=1)
     )
-    texte = fournisseur.generer(
-        PROMPT_RAG.format(refus=REFUS, extraits=extraits, question=question)
-    ).strip()
+    try:
+        texte = fournisseur.generer(
+            PROMPT_RAG.format(refus=REFUS, extraits=extraits, question=question)
+        ).strip()
+    except Exception:  # LLM indisponible (quota, réseau…) : on répond quand même, par extraits
+        log.warning("LLM indisponible, réponse par extraits", exc_info=True)
+        return _reponse_extractive(question, resultats)
 
     if REFUS[:25] in texte:
         return Reponse(REFUS, [], "refus")

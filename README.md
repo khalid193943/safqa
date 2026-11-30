@@ -97,7 +97,7 @@ multilingue doit traiter le cas français → arabe : `FOURNISSEUR=gemini uv run
 
 ## Tests et CI
 
-33 tests (`uv run pytest -q`) : unitaires, extraction sur les 5 PDF, intégration avec une
+34 tests (`uv run pytest -q`) : unitaires, extraction sur les 5 PDF, intégration avec une
 vraie base, API complète (isolation des clients, clé API, fichiers refusés), fournisseur
 Gemini sans réseau. À chaque push, GitHub Actions lance une base PostgreSQL + pgvector,
 ruff, les tests, l'évaluation, puis construit l'image Docker.
@@ -127,7 +127,7 @@ src/safqa/
   static/index.html    page de démo
 scripts/generer_exemples.py   les 5 dossiers fictifs et leur vérité
 eval/                  vérité, questions, résultats
-tests/                 33 tests
+tests/                 34 tests
 docs/GUIDE.md          le projet expliqué étape par étape
 docs/adr/              les décisions techniques
 ```

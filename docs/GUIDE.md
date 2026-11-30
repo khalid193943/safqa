@@ -131,7 +131,7 @@ Deux index rendent la recherche rapide : **HNSW** sur les vecteurs, **GIN** sur 
 
 ## 7. Prouver que ça marche : tests et évaluation
 
-- `tests/` : 33 tests. Unitaires (texte, découpage, RRF, citations, regex), extraction sur les
+- `tests/` : 34 tests. Unitaires (texte, découpage, RRF, citations, regex), extraction sur les
   5 PDF, intégration avec une vraie base, API complète (y compris l'isolation entre clients et
   la clé API), et le fournisseur Gemini **sans réseau** (faux client).
 - `eval/` : la vérité de chaque champ et 18 questions (dont 2 hors sujet).

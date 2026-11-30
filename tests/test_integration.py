@@ -48,6 +48,22 @@ def test_rag_cite_ses_sources(base, fournisseur):
     assert rep.sources and rep.sources[0]["fichier"].startswith("AO_02")
 
 
+def test_rag_bascule_en_mode_extractif_si_le_llm_tombe(base, fournisseur):
+    """Si le LLM renvoie une erreur (quota, réseau), on répond quand même, par extraits."""
+
+    class LLMEnPanne:
+        nom, peut_generer = "panne", True
+
+        def embed(self, textes, tache="RETRIEVAL_DOCUMENT"):
+            return fournisseur.embed(textes, tache)
+
+        def generer(self, *args, **kwargs):
+            raise RuntimeError("429 quota dépassé")
+
+    rep = repondre(base, LLMEnPanne(), "Quand a lieu la visite des lieux pour la maintenance ?")
+    assert rep.mode == "extractif" and "18/12/2026" in rep.reponse
+
+
 def test_agent_checklist(base, fournisseur):
     res = preparer_checklist(
         base, fournisseur, "agence web : création de site web", aujourd_hui=date(2026, 11, 30)

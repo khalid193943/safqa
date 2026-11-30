@@ -19,6 +19,6 @@
    (date limite, caution, estimation) : un désaccord crée une alerte « à vérifier ».
 
 ## Conséquences
-- 33 tests tournent en quelques secondes, sans clé.
+- 34 tests tournent en quelques secondes, sans clé.
 - Ajouter OpenAI ou Mistral = écrire une classe de plus.
 - Le mode hors ligne est moins agréable à lire : il sert de secours, pas de produit final.
